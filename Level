@@ -1,0 +1,18 @@
+# Параметры системы прокачки
+start_exp = 50      # Опыт для перехода с 1-го на 2-й уровень
+growth_rate = 0.10  # 10% прирост опыта на уровень
+max_level = 300
+
+# Генерация таблицы
+print("Уровень | Опыт до следующего | Общий опыт")
+print("-! * 40)
+
+total_exp = 0
+for level in range(1, max_level + 1):
+    if level == 1:
+        exp_to_next = start_exp
+    else:
+        exp_to_next = int(exp_to_next * (1 + growth_rate))
+    
+    total_exp += exp_to_next
+    print(f"{level:6} | {exp_to_next:14} | {total_exp:10}")
